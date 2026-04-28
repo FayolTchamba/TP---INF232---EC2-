@@ -141,6 +141,59 @@ hr { border-color: var(--border) !important; }
     font-family: 'Sora', sans-serif !important;
     font-weight: 600 !important;
 }
+
+
+/* ══ PAGE EXPORT : BLEU FONCÉ + ORANGE ══ */
+
+/* Fond bleu foncé sur toute la zone principale */
+.main .block-container {
+    background: linear-gradient(160deg, #020818 0%, #0A1628 50%, #050D20 100%) !important;
+    border-radius: 16px !important;
+}
+
+/* Tableaux : fond bleu foncé, en-têtes orange */
+[data-testid="stDataFrame"],
+[data-testid="stDataFrame"] > div,
+[data-testid="stDataFrame"] iframe {
+    background: #020C1E !important;
+    border: 1px solid #FF8C00 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stDataFrame"] th,
+[data-testid="stDataFrame"] [role="columnheader"] {
+    background: linear-gradient(90deg, #FF8C00, #E65C00) !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+}
+[data-testid="stDataFrame"] td,
+[data-testid="stDataFrame"] [role="gridcell"] {
+    background: #020C1E !important;
+    color: #B8D4FF !important;
+}
+[data-testid="stDataFrame"] tr:nth-child(even) td {
+    background: #061428 !important;
+}
+[data-testid="stDataFrame"] tr:hover td {
+    background: #0D2040 !important;
+    color: #FF8C00 !important;
+}
+[data-testid="stDataFrame"] ::-webkit-scrollbar { height: 5px; width: 5px; }
+[data-testid="stDataFrame"] ::-webkit-scrollbar-track { background: #020818; }
+[data-testid="stDataFrame"] ::-webkit-scrollbar-thumb { background: #FF8C00; border-radius: 3px; }
+
+/* Bouton téléchargement orange */
+[data-testid="stDownloadButton"] > button {
+    background: linear-gradient(135deg, #FF8C00, #E65C00) !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(255,140,0,0.5) !important;
+}
+[data-testid="stDownloadButton"] > button:hover {
+    box-shadow: 0 8px 30px rgba(255,140,0,0.7) !important;
+    transform: translateY(-2px) !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -381,9 +434,10 @@ elif page == "📊 Tableau de bord":
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("#### 🏫 Répartition par filière")
-        fig1 = px.bar(df["filiere"].value_counts().reset_index(),
-                      x="count", y="filiere", orientation="h",
-                      color_discrete_sequence=[COLORS[0]])
+        tmp1 = df["filiere"].value_counts().reset_index()
+        fig1 = px.bar(tmp1, x="count", y="filiere", orientation="h",
+                      color="filiere", color_discrete_sequence=COLORS)
+        fig1.update_layout(showlegend=False)
         fig1 = style_fig(fig1)
         st.plotly_chart(fig1, use_container_width=True)
 
@@ -397,9 +451,10 @@ elif page == "📊 Tableau de bord":
     c3, c4 = st.columns(2)
     with c3:
         st.markdown("#### 🌐 Accès à Internet")
-        fig3 = px.bar(df["acces_internet"].value_counts().reset_index(),
-                      x="acces_internet", y="count",
-                      color_discrete_sequence=[COLORS[1]])
+        tmp3 = df["acces_internet"].value_counts().reset_index()
+        fig3 = px.bar(tmp3, x="acces_internet", y="count",
+                      color="acces_internet", color_discrete_sequence=COLORS)
+        fig3.update_layout(showlegend=False)
         fig3 = style_fig(fig3)
         st.plotly_chart(fig3, use_container_width=True)
 
@@ -416,7 +471,9 @@ elif page == "📊 Tableau de bord":
         st.markdown("#### ⭐ Satisfaction des cours")
         sat_cours = df["satisfaction_cours"].value_counts().reindex(ordre_sat, fill_value=0).reset_index()
         sat_cours.columns = ["satisfaction", "count"]
-        fig5 = px.bar(sat_cours, x="satisfaction", y="count", color_discrete_sequence=[COLORS[0]])
+        fig5 = px.bar(sat_cours, x="satisfaction", y="count",
+                      color="satisfaction", color_discrete_sequence=COLORS)
+        fig5.update_layout(showlegend=False)
         fig5 = style_fig(fig5)
         st.plotly_chart(fig5, use_container_width=True)
 
@@ -424,7 +481,9 @@ elif page == "📊 Tableau de bord":
         st.markdown("#### 🏗️ Satisfaction des infrastructures")
         sat_infra = df["satisfaction_infra"].value_counts().reindex(ordre_sat, fill_value=0).reset_index()
         sat_infra.columns = ["satisfaction", "count"]
-        fig6 = px.bar(sat_infra, x="satisfaction", y="count", color_discrete_sequence=[COLORS[2]])
+        fig6 = px.bar(sat_infra, x="satisfaction", y="count",
+                      color="satisfaction", color_discrete_sequence=COLORS)
+        fig6.update_layout(showlegend=False)
         fig6 = style_fig(fig6)
         st.plotly_chart(fig6, use_container_width=True)
 
@@ -432,9 +491,10 @@ elif page == "📊 Tableau de bord":
     c7, c8 = st.columns(2)
     with c7:
         st.markdown("#### ⚠️ Principales difficultés")
-        fig7 = px.bar(df["difficulte_principale"].value_counts().reset_index(),
-                      x="count", y="difficulte_principale", orientation="h",
-                      color_discrete_sequence=[COLORS[3]])
+        tmp7 = df["difficulte_principale"].value_counts().reset_index()
+        fig7 = px.bar(tmp7, x="count", y="difficulte_principale", orientation="h",
+                      color="difficulte_principale", color_discrete_sequence=COLORS)
+        fig7.update_layout(showlegend=False)
         fig7 = style_fig(fig7)
         st.plotly_chart(fig7, use_container_width=True)
 
@@ -447,7 +507,7 @@ elif page == "📊 Tableau de bord":
     # Ligne 5 : Heures d'étude (histogramme)
     st.markdown("#### ⏱️ Distribution des heures d'étude par jour")
     fig9 = px.histogram(df, x="heures_etude_jour", nbins=12,
-                        color_discrete_sequence=[COLORS[4]])
+                        color_discrete_sequence=COLORS)
     fig9 = style_fig(fig9)
     st.plotly_chart(fig9, use_container_width=True)
 
@@ -463,7 +523,20 @@ elif page == "📊 Tableau de bord":
 # ═══════════════════════════════════════════════════════════════════════════════
 elif page == "📥 Exporter les données":
 
-    st.markdown("<h1>📥 Export des données</h1>", unsafe_allow_html=True)
+    st.markdown("""
+    <div style='
+        background: linear-gradient(160deg, #0A0A0F 0%, #1A0800 60%, #0A0A0F 100%);
+        border: 1px solid #FF8C00;
+        border-radius: 16px;
+        padding: 32px 40px;
+        margin-bottom: 24px;
+    '>
+        <p style='color:#FF8C00; font-size:2rem; font-weight:800; margin:0;'>📥 Export des données</p>
+        <p style='color:#FFB347; font-size:0.95rem; margin-top:8px; margin-bottom:0;'>
+            Téléchargez les données collectées et consultez les statistiques descriptives.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     df = charger_donnees()
 
@@ -471,7 +544,7 @@ elif page == "📥 Exporter les données":
         st.info("Aucune donnée à exporter pour le moment.")
         st.stop()
 
-    st.markdown(f"**{len(df)} réponse(s)** disponibles pour l'export.")
+    st.markdown(f"<p style='color:#FFB347;'><strong style='color:#FF8C00;'>{len(df)}</strong> réponse(s) disponibles pour l'export.</p>", unsafe_allow_html=True)
     st.dataframe(df, use_container_width=True)
 
     csv = df.to_csv(index=False).encode("utf-8")
@@ -485,12 +558,10 @@ elif page == "📥 Exporter les données":
 
     # Statistiques descriptives
     st.markdown("---")
-    st.markdown("### 📐 Statistiques descriptives")
-
-    # Stats numériques (âge, heures d'étude)
+    st.markdown("<h3 style='color:#FF8C00;'>📐 Statistiques descriptives</h3>", unsafe_allow_html=True)
     num_cols = df.select_dtypes(include="number").columns.tolist()
     if num_cols:
-        st.markdown("#### 🔢 Variables numériques")
+        st.markdown("<h4 style='color:#FFB347;'>🔢 Variables numériques</h4>", unsafe_allow_html=True)
         stats = df[num_cols].describe().round(2)
         stats.index = [
             "Nombre de valeurs",
@@ -504,8 +575,7 @@ elif page == "📥 Exporter les données":
         ]
         st.dataframe(stats, use_container_width=True)
 
-    # Stats textuelles (fréquence de chaque réponse)
-    st.markdown("#### 📊 Fréquence des réponses par champ")
+    st.markdown("<h4 style='color:#FFB347;'>📊 Fréquence des réponses par champ</h4>", unsafe_allow_html=True)
     champs_texte = {
         "genre":                  "👤 Genre",
         "filiere":                "🏫 Filière",
@@ -530,5 +600,5 @@ elif page == "📥 Exporter les données":
             freq.columns = ["Réponse", "Nombre"]
             freq["Pourcentage"] = (freq["Nombre"] / len(df) * 100).round(1).astype(str) + "%"
             with cols[i % 2]:
-                st.markdown(f"**{label}**")
+                st.markdown(f"<p style='color:#FF8C00; font-weight:700;'>{label}</p>", unsafe_allow_html=True)
                 st.dataframe(freq, use_container_width=True, hide_index=True)
